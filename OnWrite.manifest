@@ -1,0 +1,3 @@
+autoload/OnWrite.vim
+plugin/OnWrite.vim
+doc/OnWrite.txt
