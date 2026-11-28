@@ -41,11 +41,13 @@ USAGE							       *OnWrite-usage*
 			Execute the Ex {command} after saving the current
 			buffer.
 
-			With [!], execution only happens with forced
-			|:write!|, not with |:write|. This is useful for
-			decoupling the persistence from the triggering, e.g.
-			if the {command} is costly to execute or has side
-			effects.
+			By default, a forced |:write!| will skip the execution
+			of the  {command}.
+			With [!], this is inverted: Execution only happens
+			with forced |:write!|, not with |:write|. This is
+			useful for decoupling the persistence from the
+			triggering, e.g. if the {command} is costly to execute
+			or has side effects.
 
 								 *:OnWriteOff*
 :OnWriteOff		Turn off all command executions for the current
@@ -53,6 +55,8 @@ USAGE							       *OnWrite-usage*
 
 								*:OnWriteList*
 :OnWriteList		List the command(s) for the current buffer.
+			A ! sigil means that the commands are only executed on
+			a forced |:write!|.
 			A [ sigil indicates execution before saving
 			A ] sigil indicates execution after saving.
 							     *:OnWriteListAll*

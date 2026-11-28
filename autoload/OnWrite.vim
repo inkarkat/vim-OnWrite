@@ -27,7 +27,7 @@ function! OnWrite#EnsureAutocmd( shouldExistAlready )
 	    \           let g:OnWrite#Working = 1 |
 	    \           let g:OnWrite#SaveEventIgnore = &eventignore | let &eventignore = g:OnWrite_EventIgnore |
 	    \           for g:OnWrite#Object in b:OnWritePre |
-	    \               if g:OnWrite#Object.bang && ! v:cmdbang | continue | endif |
+	    \               if !! g:OnWrite#Object.bang != !! v:cmdbang | continue | endif |
 	    \               try |
 	    \                   execute g:OnWrite#Object.command |
 	    \               catch /^Vim\%((\a\+)\)\=:/ |
@@ -53,7 +53,7 @@ function! OnWrite#EnsureAutocmd( shouldExistAlready )
 	    \           let g:OnWrite#Working = 1 |
 	    \           let g:OnWrite#SaveEventIgnore = &eventignore | let &eventignore = g:OnWrite_EventIgnore |
 	    \           for g:OnWrite#Object in b:OnWritePost |
-	    \               if g:OnWrite#Object.bang && ! v:cmdbang | continue | endif |
+	    \               if !! g:OnWrite#Object.bang != !! v:cmdbang | continue | endif |
 	    \               try |
 	    \                   execute g:OnWrite#Object.command |
 	    \               catch /^Vim\%((\a\+)\)\=:/ |
@@ -127,7 +127,7 @@ function! OnWrite#Add( where, bang, command )
 	call ingo#msg#WarningMsg('Command already defined: ' . a:command)
     else
 	let a:where[l:idx] = l:object
-	call ingo#msg#StatusMsg('Updated ' . a:command)
+	call ingo#msg#StatusMsg(printf('Updated to trigger on :write%s now: %s', (a:bang ? '!' : ''), a:command))
     endif
 
     call OnWrite#EnsureAutocmd(0)
