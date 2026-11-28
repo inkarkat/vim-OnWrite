@@ -15,21 +15,20 @@ history				|OnWrite-history|
 ==============================================================================
 DESCRIPTION						 *OnWrite-description*
 
-This plugin provides a convenient interface on top of the |BufWritePre| and
-|BufWritePost| events; it defines |:OnWritePre| and |:OnWritePost| commands
-that execute the passed Vim command before / after saving the current buffer.
-
-HOW IT WORKS								     *
-
-SOURCE									     *
-(Original Vim tip, Stack Overflow answer, ...)
+Edited files live in an environment, and you often need to do something before
+or after updating the file on disk. In an efficient workflow, this should be
+automated. Vim's |autocmd-define| mechanism has the |BufWritePre| and
+|BufWritePost| events, but setting them up correctly is cumbersome.
+This plugin provides |:OnWritePre| and |:OnWritePost| commands that execute
+the passed Vim command before / after saving the current buffer, and
+additional commands to list and disable.
 
 SEE ALSO								     *
-- The |DuplicateWrite.vim| plugin is a specialization for writing a buffer to
-  additional file system locations.
-
-RELATED WORKS								     *
-(Alternatives from other authors, other approaches, references not used here.)
+- The |DuplicateWrite.vim| plugin (vimscript #4722) is a specialization for
+  writing a buffer to additional file system locations.
+- The |ModelineCommands.vim| plugin (vimscript #5767) can be used to
+  automatically set up |:OnWritePre| / |:OnWritePost| commands for a file
+  whenever it is opened, based on extended modelines.
 
 ==============================================================================
 USAGE							       *OnWrite-usage*
@@ -67,7 +66,6 @@ USAGE							       *OnWrite-usage*
 			4  "OnWrite.txt" -> ~
 				make test ~
 				!ssh user@host redeploy ~
-EXAMPLE							     *OnWrite-example*
 
 ==============================================================================
 INSTALLATION						*OnWrite-installation*
@@ -89,6 +87,8 @@ To uninstall, use the |:RmVimball| command.
 DEPENDENCIES						*OnWrite-dependencies*
 
 - Requires Vim 7.0 or higher.
+- Requires the |ingo-library.vim| plugin (vimscript #4433), version 1.025 or
+  higher.
 
 ==============================================================================
 CONFIGURATION					       *OnWrite-configuration*
@@ -103,6 +103,12 @@ undesirable side effects. Because of this, the plugin ignores certain events
 <
 ==============================================================================
 INTEGRATION						 *OnWrite-integration*
+						*b:OnWritePre* *b:OnWritePost*
+The commands are stored in the buffer-local
+List variables b:OnWritePre and b:OnWritePost. You can use its existence /
+number of elements to determine whether / how many commands are configured,
+and use this e.g. in a custom 'statusline'. To programatically add commands,
+use the OnWrite#Add() function.
 
 ==============================================================================
 LIMITATIONS						 *OnWrite-limitations*
